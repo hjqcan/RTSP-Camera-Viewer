@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RTSP Camera Viewer Demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/assets/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">RTSP CAMERA VIEWER DEMO</p>
+          <h1>HLS Viewer</h1>
+          <p class="hero-copy">Browser-friendly playback with slightly higher latency.</p>
+        </div>
+        <div class="hero-actions">
+          <nav class="mode-switch">
+            <a class="mode-link is-active" href="/">HLS</a>
+            <a class="mode-link" href="/webrtc">WebRTC</a>
+          </nav>
+          <div class="server-clock" id="serverClock">Connecting</div>
+        </div>
+      </header>
+
+      <section class="helper-panel">
+        <span class="meta-label">Hikvision Quick Start</span>
+        <p>
+          Many Hikvision cameras use
+          <code>/Streaming/Channels/101</code> for the main stream and
+          <code>/Streaming/Channels/102</code> for the sub stream.
+        </p>
+      </section>
+
+      <main class="grid" id="streamGrid"></main>
+    </div>
+
+    <template id="streamCardTemplate">
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <p class="card-label"></p>
+            <h2 class="card-title"></h2>
+          </div>
+          <div class="badge" data-state>STARTING</div>
+        </div>
+
+        <div class="video-frame">
+          <video autoplay muted playsinline controls></video>
+          <div class="glass-overlay"></div>
+        </div>
+
+        <div class="card-footer">
+          <div class="stream-meta">
+            <span class="meta-label">Transport</span>
+            <strong>HLS</strong>
+          </div>
+          <div class="stream-meta">
+            <span class="meta-label">Codec</span>
+            <strong data-codec></strong>
+          </div>
+          <button type="button" class="ghost-button" data-restart>
+            Restart
+          </button>
+        </div>
+
+        <p class="error-text" data-error></p>
+      </section>
+    </template>
+
+    <script src="/vendor/hls.min.js"></script>
+    <script src="/assets/app.js" defer></script>
+  </body>
+</html>

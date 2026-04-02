@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RTSP Camera Viewer Demo - WebRTC</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/assets/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">LOW LATENCY RTSP PREVIEW</p>
+          <h1>WebRTC Viewer</h1>
+          <p class="hero-copy">Lower-latency playback powered by MediaMTX and WebRTC.</p>
+        </div>
+        <div class="hero-actions">
+          <nav class="mode-switch">
+            <a class="mode-link" href="/">HLS</a>
+            <a class="mode-link is-active" href="/webrtc">WebRTC</a>
+          </nav>
+          <div class="server-clock" id="serverClock">Connecting</div>
+        </div>
+      </header>
+
+      <section class="helper-panel">
+        <span class="meta-label">Hikvision Quick Start</span>
+        <p>
+          Many Hikvision cameras use
+          <code>/Streaming/Channels/101</code> for the main stream and
+          <code>/Streaming/Channels/102</code> for the sub stream.
+        </p>
+      </section>
+
+      <section class="status-strip">
+        <div class="status-box">
+          <span class="meta-label">MediaMTX</span>
+          <strong id="mediaServerState">STARTING</strong>
+        </div>
+        <div class="status-box">
+          <span class="meta-label">WebRTC Port</span>
+          <strong id="mediaServerPort">8889</strong>
+        </div>
+        <div class="status-box status-box-wide">
+          <span class="meta-label">Message</span>
+          <strong id="mediaServerMessage">Waiting for server</strong>
+        </div>
+      </section>
+
+      <main class="grid" id="streamGrid"></main>
+    </div>
+
+    <template id="webrtcCardTemplate">
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <p class="card-label"></p>
+            <h2 class="card-title"></h2>
+          </div>
+          <div class="badge" data-state>STANDBY</div>
+        </div>
+
+        <div class="iframe-frame">
+          <iframe
+            allow="autoplay; fullscreen; picture-in-picture"
+            loading="lazy"
+            referrerpolicy="no-referrer"
+            title="WebRTC stream"
+          ></iframe>
+          <div class="glass-overlay"></div>
+        </div>
+
+        <div class="card-footer">
+          <div class="stream-meta">
+            <span class="meta-label">Transport</span>
+            <strong>WebRTC</strong>
+          </div>
+          <div class="stream-meta">
+            <span class="meta-label">Readers</span>
+            <strong data-readers>0</strong>
+          </div>
+          <a class="ghost-button ghost-link" data-open target="_blank" rel="noreferrer">
+            Open direct
+          </a>
+        </div>
+
+        <p class="error-text" data-error></p>
+      </section>
+    </template>
+
+    <script src="/assets/app-webrtc.js" defer></script>
+  </body>
+</html>
